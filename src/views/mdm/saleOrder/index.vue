@@ -19,7 +19,7 @@
           />
         </el-select>
       </el-form-item>
-      <el-form-item label="是否已排产" prop="isScheduled">
+      <el-form-item label="排产状态" prop="isScheduled">
         <el-select v-model="queryParams.isScheduled" placeholder="请选择是否已排产" clearable>
           <el-option
               v-for="dict in sys_yes_no"
@@ -156,7 +156,7 @@
           <dict-tag :options="sys_yes_no" :value="scope.row.isUrgent"/>
         </template>
       </el-table-column>
-      <el-table-column label="是否已排产" align="center" prop="isScheduled">
+      <el-table-column label="排产状态" align="center" prop="isScheduled">
         <template #default="scope">
           <dict-tag :options="sys_yes_no" :value="scope.row.isScheduled"/>
         </template>
@@ -189,8 +189,12 @@
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
                      v-hasPermi="['mdm:saleOrder:edit']">修改
           </el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+          <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)"
                      v-hasPermi="['mdm:saleOrder:remove']">删除
+          </el-button>
+          <el-button link type="success" icon="grid" @click="handleScheduling(scope.row)"
+                     v-if="scope.row.isScheduled === 'N'"
+                     v-hasPermi="['mdm:saleOrder:scheduling']">排产
           </el-button>
         </template>
       </el-table-column>
@@ -225,7 +229,7 @@
             </el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="是否已排产" prop="isScheduled">
+        <el-form-item label="排产状态" prop="isScheduled">
           <el-radio-group v-model="form.isScheduled">
             <el-radio
                 v-for="dict in sys_yes_no"
@@ -377,7 +381,7 @@ const data = reactive({
       {required: true, message: "是否加急不能为空", trigger: "change"}
     ],
     isScheduled: [
-      {required: true, message: "是否已排产不能为空", trigger: "change"}
+      {required: true, message: "排产状态不能为空", trigger: "change"}
     ],
     customerName: [
       {required: true, message: "客户名称不能为空", trigger: "change"}
@@ -507,6 +511,18 @@ function handleDelete(row) {
   });
 }
 
+/** 排产按钮操作 */
+function handleScheduling(row) {
+  proxy.$modal.confirm('是否确认对销售订单编号为"' + row.id + '"进行排产？').then(function () {
+    // 在当前窗口的标签页中打开排产页面
+    proxy.$router.push({
+      path: '/mdm/schedule',
+      query: { id: row.id }
+    });
+    
+  }).catch(() => {
+  });
+}
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download('mdm/saleOrder/export', {

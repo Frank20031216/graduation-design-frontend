@@ -35,6 +35,15 @@ export function updateSaleOrder(data) {
   })
 }
 
+export function updateSaleOrderScheduleStatus(data) {
+  data.isScheduled = "Y";
+  return request({
+    url: `/mdm/saleOrder`,
+    method: 'put',
+    data: data
+  })
+}
+
 // 删除销售订单
 export function delSaleOrder(id) {
   return request({

@@ -4,8 +4,8 @@ import request from '@/utils/request'
 export function listProductionOrder(query) {
   return request({
     url: '/mdm/productionOrder/list',
-    method: 'get',
-    params: query
+    method: 'post',
+    data: query
   })
 }
 
@@ -26,6 +26,7 @@ export function addProductionOrder(data) {
   })
 }
 
+
 // 修改生产订单管理
 export function updateProductionOrder(data) {
   return request({
@@ -40,5 +41,14 @@ export function delProductionOrder(id) {
   return request({
     url: '/mdm/productionOrder/' + id,
     method: 'delete'
+  })
+}
+
+// 批量创建生产订单
+export function batchAddProductionOrder(data) {
+  return request({
+    url: '/mdm/productionOrder/batch',
+    method: 'post',
+    data: data
   })
 }
