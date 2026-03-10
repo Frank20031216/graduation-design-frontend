@@ -290,6 +290,7 @@
           <div>客户: {{ getCustomerName(tooltipOrder?.customerName) }}</div>
           <div>产品: {{ getProductCategory(tooltipOrder?.productCategory) }}</div>
           <div>重量: {{ tooltipOrder?.weightKg }} KG</div>
+          <div>规格: {{ getSpecificationModel(tooltipOrder?.specificationModel) }}</div>
           <div>生产日期: {{ parseTime(tooltipOrder?.productionDate, '{y}-{m}-{d}') }}</div>
         </div>
       </div>
@@ -445,6 +446,19 @@ const getProductCategory = (value) => {
     return dict ? dict.label : value;
   } catch (error) {
     console.warn('获取产品类别失败:', error);
+    return value || '-';
+  }
+};
+
+// 获取规格型号
+const getSpecificationModel = (value) => {
+  try {
+    if (!value) return '-';
+    if (!specification_model || !Array.isArray(specification_model)) return value;
+    const dict = specification_model.find(item => String(item.value) === String(value));
+    return dict ? dict.label : value;
+  } catch (error) {
+    console.warn('获取规格型号失败:', error);
     return value || '-';
   }
 };

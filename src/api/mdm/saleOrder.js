@@ -51,3 +51,19 @@ export function delSaleOrder(id) {
     method: 'delete'
   })
 }
+
+// 查询拆分任务审核列表
+export function querySplitTasksToAudit() {
+  return request({
+    url: '/mdm/flowable/querySplitTasksToAudit',
+    method: 'get'
+  })
+}
+
+// 确认拆分审核
+export function confirmSplit(taskId, auditResult) {
+  return request({
+    url: '/mdm/flowable/confirmSplit/?taskId=' + taskId + '&auditResult=' + auditResult,
+    method: 'post',
+  })
+}

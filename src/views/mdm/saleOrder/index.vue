@@ -171,6 +171,11 @@
           <dict-tag :options="specification_model" :value="scope.row.specificationModel"/>
         </template>
       </el-table-column>
+      <el-table-column label="产品类别" align="center" prop="productCategory">
+        <template #default="scope">
+          <dict-tag :options="product_category" :value="scope.row.productCategory"/>
+        </template>
+      </el-table-column>
       <el-table-column label="订单总重量(KG)" align="center" prop="totalWeightKg"/>
       <el-table-column label="总交期" align="center" prop="totalDeliveryDate" width="180">
         <template #default="scope">
@@ -179,11 +184,7 @@
       </el-table-column>
       <el-table-column label="订单金额" align="center" prop="amount"/>
       <el-table-column label="销售备注" align="center" prop="remark"/>
-      <el-table-column label="产品类别" align="center" prop="productCategory">
-        <template #default="scope">
-          <dict-tag :options="product_category" :value="scope.row.productCategory"/>
-        </template>
-      </el-table-column>
+      
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
@@ -259,6 +260,16 @@
             ></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="产品类别" prop="productCategory">
+          <el-select v-model="form.productCategory" placeholder="请选择产品类别">
+            <el-option
+                v-for="dict in product_category"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+            ></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="订单总重量(KG)" prop="totalWeightKg">
           <el-input v-model="form.totalWeightKg" placeholder="请输入订单总重量"/>
         </el-form-item>
@@ -276,16 +287,7 @@
         <el-form-item label="销售备注" prop="remark">
           <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"/>
         </el-form-item>
-        <el-form-item label="产品类别" prop="productCategory">
-          <el-select v-model="form.productCategory" placeholder="请选择产品类别">
-            <el-option
-                v-for="dict in product_category"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-            ></el-option>
-          </el-select>
-        </el-form-item>
+        
       </el-form>
       <template #footer>
         <div class="dialog-footer">
